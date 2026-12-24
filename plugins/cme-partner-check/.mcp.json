@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "cme-partner-check": {
+            "type": "http",
+            "url": "https://cmepartnercheck.com/mcp"
+        }
+    }
+}

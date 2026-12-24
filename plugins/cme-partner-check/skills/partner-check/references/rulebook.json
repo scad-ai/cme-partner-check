@@ -1,0 +1,1198 @@
+{
+ "edition": "2026-12-24",
+ "boards": [
+  {
+   "id": "accme",
+   "name": "ACCME",
+   "full": "Accreditation Council for Continuing Medical Education",
+   "detect": null,
+   "official": [
+    "accme.org"
+   ]
+  },
+  {
+   "id": "ja",
+   "name": "Joint Accreditation",
+   "full": "Joint Accreditation for Interprofessional Continuing Education",
+   "detect": "joint(?:ly)? accredit|\\bIPCE\\b",
+   "official": [
+    "jointaccreditation.org"
+   ]
+  },
+  {
+   "id": "ama",
+   "name": "AMA PRA",
+   "full": "AMA Physician’s Recognition Award credit system",
+   "detect": "\\bAMA PRA\\b|\\bcategory (?:1|2|I|II)\\b(?!-?A)",
+   "official": [
+    "ama-assn.org"
+   ]
+  },
+  {
+   "id": "ancc",
+   "name": "ANCC",
+   "full": "American Nurses Credentialing Center",
+   "detect": "\\bANCC\\b|\\bNCPD\\b|\\bCNE\\b|nurs\\w+[^.]{0,40}contact hours?|contact hours?[^.]{0,40}nurs",
+   "official": [
+    "nursingworld.org"
+   ]
+  },
+  {
+   "id": "acpe",
+   "name": "ACPE",
+   "full": "Accreditation Council for Pharmacy Education",
+   "detect": "\\bACPE\\b|pharmac\\w+[^.]{0,60}(?:credit|contact hour|CEU)",
+   "official": [
+    "acpe-accredit.org"
+   ]
+  },
+  {
+   "id": "ada",
+   "name": "ADA CERP",
+   "full": "ADA Continuing Education Recognition Program",
+   "detect": "\\bCERP\\b|\\bADA\\b[^.]{0,40}(?:approved|recogni[sz]ed|accredited|credit)",
+   "official": [
+    "ada.org"
+   ]
+  },
+  {
+   "id": "aafp",
+   "name": "AAFP",
+   "full": "American Academy of Family Physicians",
+   "detect": "\\bAAFP\\b|Academy of Family Physicians",
+   "official": [
+    "aafp.org"
+   ]
+  },
+  {
+   "id": "aapa",
+   "name": "AAPA",
+   "full": "American Academy of Physician Associates",
+   "detect": "\\bAAPA\\b|Academy of (?:Physician Associates|PAs)",
+   "official": [
+    "aapa.org"
+   ]
+  },
+  {
+   "id": "aanp",
+   "name": "AANP",
+   "full": "American Association of Nurse Practitioners",
+   "detect": "\\bAANP\\b|Association of Nurse Practitioners",
+   "official": [
+    "aanp.org"
+   ]
+  },
+  {
+   "id": "aswb",
+   "name": "ASWB ACE",
+   "full": "Association of Social Work Boards",
+   "detect": "\\bASWB\\b|Association of Social Work Boards",
+   "official": [
+    "aswb.org"
+   ]
+  },
+  {
+   "id": "nbcc",
+   "name": "NBCC",
+   "full": "National Board for Certified Counselors",
+   "detect": "\\bNBCC\\b",
+   "official": [
+    "nbcc.org"
+   ]
+  },
+  {
+   "id": "cope",
+   "name": "COPE",
+   "full": "Council on Optometric Practitioner Education",
+   "detect": "\\bCOPE\\b(?=[^.]{0,50}(?:credit|hour|accredit|approved|CE\\b))|optometr\\w+[^.]{0,60}\\bCOPE\\b",
+   "official": [
+    "arbo.org",
+    "s3.us-east-1.amazonaws.com/arbo.org/"
+   ]
+  },
+  {
+   "id": "cdr",
+   "name": "CDR",
+   "full": "Commission on Dietetic Registration",
+   "detect": "\\bCDR\\b|\\bCPEUs?\\b|Commission on Dietetic Registration",
+   "official": [
+    "cdrnet.org"
+   ]
+  },
+  {
+   "id": "agd",
+   "name": "AGD PACE",
+   "full": "Academy of General Dentistry PACE program",
+   "detect": "\\bAGD\\b|\\bFAGD\\b",
+   "official": [
+    "agd.org"
+   ]
+  },
+  {
+   "id": "asha",
+   "name": "ASHA",
+   "full": "American Speech-Language-Hearing Association",
+   "detect": "\\bASHA\\b",
+   "official": [
+    "asha.org"
+   ]
+  },
+  {
+   "id": "boc",
+   "name": "BOC",
+   "full": "Board of Certification for the Athletic Trainer",
+   "detect": "\\bBOC\\b|Board of Certification",
+   "official": [
+    "bocatc.org"
+   ]
+  },
+  {
+   "id": "moc",
+   "name": "MOC",
+   "full": "Maintenance of Certification points",
+   "detect": "\\bMOC\\b|Maintenance of Certification",
+   "official": [
+    "accme.org"
+   ]
+  },
+  {
+   "id": "aoa",
+   "name": "AOA",
+   "full": "American Osteopathic Association",
+   "detect": "\\bAOA\\b|American Osteopathic Association",
+   "official": [
+    "osteopathic.org"
+   ]
+  },
+  {
+   "id": "naadac",
+   "name": "NAADAC",
+   "full": "Association for Addiction Professionals",
+   "detect": "\\bNAADAC\\b",
+   "official": [
+    "naadac.org"
+   ]
+  }
+ ],
+ "notCovered": [
+  "AOA (osteopathic)",
+  "NAADAC (addiction)",
+  "APA (psychology)",
+  "AOTA (occupational therapy)",
+  "CAPCE (EMS)"
+ ],
+ "rules": [
+  {
+   "id": "AC-01",
+   "board": "accme",
+   "area": "messaging",
+   "issue": "course-approval",
+   "title": "Activity described as ACCME-approved",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage says ACCME itself accredited, approved, certified or endorsed a course, event or other activity. ACCME accredits providers, not individual activities. “Provided by an ACCME-accredited provider” is fine.",
+   "fix": "Name the accredited provider instead of describing the activity as ACCME-approved.",
+   "bad": [
+    "This webinar is ACCME approved."
+   ],
+   "good": [
+    "Provided by an ACCME-accredited provider."
+   ],
+   "source": "ACCME Expectations & Eligibility",
+   "sourceUrl": "https://accme.org/about-accreditation/expectations-eligibility/",
+   "signedOff": true,
+   "sourceQuote": "The ACCME accredits organizations to provide continuing medical education for physicians. The ACCME does not accredit individual educational activities.",
+   "sourceSection": "Expectations & Eligibility",
+   "sourceEdition": "Page updated September 9, 2025",
+   "statement": "The (name of accredited provider) is accredited by the Accreditation Council for Continuing Medical Education (ACCME) to provide continuing medical education for physicians.",
+   "updated": "2026-12-24",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AC-02",
+   "board": "accme",
+   "area": "offer",
+   "issue": "personal-reward",
+   "title": "Gift card tied to buying or registering",
+   "severity": "critical",
+   "check": "judge",
+   "test": "The passage offers a learner a gift card, cash equivalent or other personal remuneration as part of, or in association with, buying or registering for an accredited CME/CE activity. Not a violation: a discount, credit or other price adjustment for whoever pays the registration fee, a modest gift card for completing an evaluation, or a raffle prize. A price adjustment does break this rule when any part of it is passed to the individual learner as a personal benefit, for example cashback to the learner when an employer pays.",
+   "fix": "Remove the gift card or cash equivalent. A registration discount is allowed.",
+   "bad": [
+    "Register for our CME course and receive a $500 gift card.",
+    "Your employer pays for our CME course and you get $200 cash back."
+   ],
+   "good": [
+    "Register early and save $100 on our CME course.",
+    "Complete the evaluation for a $10 coffee card."
+   ],
+   "source": "ACCME gift card policy",
+   "sourceUrl": "https://accme.org/rule/prohibition-of-gift-cards/",
+   "signedOff": true,
+   "sourceQuote": "An accredited provider, or any of its agents, may not offer, provide, or facilitate a gift card, cash equivalent, or other form of personal remuneration to any individual learner or group of learners as part of, or in association with, the purchase or registration for an accredited continuing medical education (CME) activity.",
+   "sourceSection": "Prohibition of Gift Cards or Personal Remuneration Associated with the Purchase of Accredited CME",
+   "sourceEdition": "Page updated April 27, 2026",
+   "updated": "2026-12-24",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AC-03",
+   "board": "accme",
+   "area": "offer",
+   "issue": "product-promotion",
+   "title": "Product promotion mixed with accredited education",
+   "severity": "high",
+   "check": "judge",
+   "test": "The passage places marketing by or for a company that makes or sells healthcare products inside accredited education, or says such a company provides access to or distributes accredited education to learners. Not a violation: naming a company as a commercial supporter without promotion, a disclosed grant or financial relationship by itself, or marketing in schedules and logistical information that hold no educational content.",
+   "fix": "Separate promotion from accredited education, and remove company distribution of the activity.",
+   "bad": [
+    "Earn CME while you explore Acme Pharma’s new injectable, sponsored and delivered by Acme Pharma."
+   ],
+   "good": [
+    "Supported by an educational grant from Acme Pharma.",
+    "Dr. Lee discloses a consulting relationship with Acme Pharma, which has been mitigated."
+   ],
+   "source": "ACCME Standards for Integrity and Independence, Standard 5",
+   "sourceUrl": "https://accme.org/rule/manage-ancillary-activities-offered-in-conjunction-with-accredited-continuing-education/",
+   "signedOff": true,
+   "sourceQuote": "Ineligible companies may not provide access to, or distribute, accredited education to learners.",
+   "sourceSection": "Standard 5.3, with 5.2(b) and 5.2(d)",
+   "sourceEdition": "Page updated December 4, 2026",
+   "updated": "2026-12-24",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AC-04",
+   "board": "accme",
+   "area": "offer",
+   "issue": "provider-not-named",
+   "title": "Accredited provider not identified",
+   "severity": "medium",
+   "check": "judge",
+   "test": "Either (a) the passage presents the partner itself as the accredited provider, or (b) it promotes one specific accredited activity with activity-level details such as faculty, objectives, dates or registration, and nothing on the page names the accredited provider or points to where credit and accreditation information can be found. General lines about earning credit, and pages with a visible link or section for CME/CE or credit information, do not break this rule.",
+   "fix": "Add the accreditation statement that names the accredited provider.",
+   "bad": [
+    "We are proud to award CME credit for this course as your accredited provider."
+   ],
+   "good": [
+    "Earn 1 CME credit. See CME Information for accreditation details."
+   ],
+   "source": "ACCME joint providership policy",
+   "sourceUrl": "https://accme.org/rule/joint-providership/",
+   "signedOff": true,
+   "sourceQuote": "The accredited provider must inform the learner of the joint providership relationship through the use of the appropriate accreditation statement.",
+   "sourceSection": "Joint Providership policy. See also the Accreditation Statement policy",
+   "sourceEdition": "Page updated June 17, 2026",
+   "alsoSource": "https://accme.org/rule/accreditation-statement/",
+   "statement": "This activity has been planned and implemented in accordance with the accreditation requirements and policies of the Accreditation Council for Continuing Medical Education (ACCME) through the joint providership of (name of accredited provider) and (name of nonaccredited provider). The (name of accredited provider) is accredited by the ACCME to provide continuing medical education for physicians.",
+   "reading": "ACCME sets the statement and says when it must appear. Looking at the rest of the page before flagging is our approach.",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AC-05",
+   "board": "accme",
+   "area": "eligibility",
+   "issue": "eligibility",
+   "title": "Ineligible company as a joint provider",
+   "severity": "high",
+   "check": "eligibility",
+   "test": "Signs that the organisation’s primary business is producing, marketing, selling, re-selling or distributing healthcare products used by or on patients. Such companies cannot be joint providers of accredited education. A disclosed grant, financial relationship or partnership with such a company is not a sign by itself.",
+   "fix": "Hold joint providership until eligibility is reviewed.",
+   "bad": [],
+   "good": [],
+   "source": "ACCME eligibility rules",
+   "sourceUrl": "https://accme.org/rule/eligibility/",
+   "signedOff": true,
+   "sourceQuote": "Companies that are ineligible to be accredited in the ACCME System (ineligible companies) are those whose primary business is producing, marketing, selling, re-selling, or distributing healthcare products used by or on patients.",
+   "sourceSection": "Eligibility",
+   "sourceEdition": "Page updated October 15, 2026",
+   "updated": "2026-12-24",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "JA-01",
+   "board": "ja",
+   "area": "offer",
+   "issue": "joint-provider",
+   "title": "Joint provider statement incomplete",
+   "severity": "high",
+   "check": "judge",
+   "test": "The passage is an accreditation statement for an activity involving more than one organisation, and it does not name both the jointly accredited provider and its educational partner(s), or claims the partner itself is jointly accredited.",
+   "fix": "Use the jointly provided statement naming the accredited provider and its partners.",
+   "bad": [
+    "Our company is jointly accredited by ACCME, ACPE and ANCC through Acme Medical Education."
+   ],
+   "good": [
+    "In support of improving patient care, this activity has been planned and implemented by Acme University and Beta Health. Acme University is jointly accredited by ACCME, ACPE and ANCC to provide continuing education for the healthcare team."
+   ],
+   "source": "Joint Accreditation statement and provider marks",
+   "sourceUrl": "https://jointaccreditation.org/accreditation-statement-joint-accreditation-provider-marks/",
+   "signedOff": true,
+   "sourceQuote": "the provider must include its own name and the names of its educational partner(s) in a jointly provided Joint Accreditation statement and Joint Accreditation Provider Mark",
+   "sourceSection": "Promoting Multiple Organization Activities",
+   "sourceEdition": "Page updated March 21, 2023",
+   "statement": "In support of improving patient care, this activity has been planned and implemented by ______ and ______. [Insert name of Joint Accredited Provider] is jointly accredited by the Accreditation Council for Continuing Medical Education (ACCME), the Accreditation Council for Pharmacy Education (ACPE), and the American Nurses Credentialing Center (ANCC), to provide continuing education for the healthcare team.",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "JA-02",
+   "board": "ja",
+   "area": "offer",
+   "issue": "personal-reward",
+   "title": "Gift card tied to buying or registering for CE",
+   "severity": "critical",
+   "check": "judge",
+   "test": "The passage offers a learner a gift card, cash equivalent or other personal remuneration as part of, or in association with, buying or registering for an accredited CE activity for any health profession. Not a violation: a discount, credit or other price adjustment for whoever pays the registration fee, a modest gift card for completing an evaluation, or a raffle prize. A price adjustment does break this rule when any part of it is passed to the individual learner as a personal benefit, for example cashback to the learner when an employer pays.",
+   "fix": "Remove the gift card or cash equivalent. A registration discount is allowed.",
+   "bad": [
+    "Nurses who register get a $50 Visa card."
+   ],
+   "good": [
+    "Register early and save $100 on our CME course.",
+    "Complete the evaluation for a $10 coffee card."
+   ],
+   "source": "Joint Accreditation gift card policy",
+   "sourceUrl": "https://jointaccreditation.org/accreditation-process/requirements/administrative-responsibilities/#gift-cards",
+   "signedOff": true,
+   "sourceQuote": "An accredited provider, or any of its agents, may not offer, provide, or facilitate a gift card, cash equivalent, or other form of personal remuneration to any individual learner or group of learners as part of, or in association with, the purchase or registration for an accredited continuing education (CE) activity.",
+   "sourceSection": "Administrative Responsibilities, gift cards",
+   "sourceEdition": "Page updated June 18, 2026",
+   "updated": "2026-12-24",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AM-01",
+   "board": "ama",
+   "area": "messaging",
+   "issue": "ama-name",
+   "title": "AMA credit phrase shortened",
+   "severity": "medium",
+   "check": "fixed",
+   "test": "“Category 1 Credit” used without the full phrase “AMA PRA Category 1 Credit™”.",
+   "fix": "Use the complete phrase: AMA PRA Category 1 Credit™.",
+   "bad": [
+    "Earn Category 1 credit for attending."
+   ],
+   "good": [
+    "1.0 AMA PRA Category 1 Credit™",
+    "1.0 AAPA Category 1 CME credits"
+   ],
+   "source": "AMA PRA booklet, “Use of phrase”",
+   "sourceUrl": "https://www.ama-assn.org/media/7831/download",
+   "signedOff": true,
+   "sourceQuote": "The phrase “Category 1 Credit” cannot be used when referring to AMA PRA Category 1 Credit™.",
+   "sourceSection": "“Use of phrase”, page 7",
+   "sourceEdition": "AMA PRA booklet, 2017 revision",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AM-02",
+   "board": "ama",
+   "area": "messaging",
+   "issue": "ama-trademark",
+   "title": "Trademark symbol missing",
+   "severity": "medium",
+   "check": "fixed",
+   "test": "“AMA PRA Category 1 Credit” without the trademark symbol. Italics cannot be checked from text.",
+   "fix": "Add ™ and set the phrase in italics.",
+   "bad": [
+    "Approved for AMA PRA Category 1 Credits."
+   ],
+   "good": [
+    "Approved for AMA PRA Category 1 Credits™."
+   ],
+   "source": "AMA PRA provider FAQ, question 126",
+   "sourceUrl": "https://www.ama-assn.org/system/files/faq-pra-cme-provider.pdf",
+   "signedOff": true,
+   "sourceQuote": "Accredited CME providers must always use the complete italicized, trademarked phrase.",
+   "sourceSection": "Question 126, PDF page 32",
+   "sourceEdition": "AMA PRA provider FAQ, read December 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AM-03",
+   "board": "ama",
+   "area": "messaging",
+   "issue": "pending",
+   "title": "Credit “applied for” or “pending”",
+   "severity": "critical",
+   "check": "fixed",
+   "test": "Says AMA PRA or CME credit has been applied for, is pending, or similar.",
+   "fix": "Remove all mention of credit until the activity is certified.",
+   "bad": [
+    "CME credit pending.",
+    "AMA PRA Category 1 Credit™ has been applied for."
+   ],
+   "good": [
+    "This activity has been approved for AMA PRA Category 1 Credit™."
+   ],
+   "source": "AMA PRA booklet, “Activity announcements”",
+   "sourceUrl": "https://www.ama-assn.org/media/7831/download",
+   "signedOff": true,
+   "sourceQuote": "Accredited CME providers may never indicate that “AMA PRA Category 1 Credit™ has been applied for” or any similar wording.",
+   "sourceSection": "“Activity announcements”, page 8",
+   "sourceEdition": "AMA PRA booklet, 2017 revision",
+   "reading": "The AMA’s words cover AMA PRA credit. Applying them to “CME credit pending” with no credit type named is our reading.",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AM-04",
+   "board": "ama",
+   "area": "offer",
+   "issue": "ama-statement",
+   "title": "Designation statement missing",
+   "severity": "high",
+   "check": "page",
+   "test": "A page gives a number of AMA PRA Category 1 Credits™ without the complete AMA designation statement.",
+   "fix": "Add the full AMA Credit Designation Statement, unchanged.",
+   "bad": [],
+   "good": [],
+   "source": "AMA PRA booklet, “Activity announcements”",
+   "sourceUrl": "https://www.ama-assn.org/media/7831/download",
+   "signedOff": true,
+   "page": {
+    "trigger": "\\d+(?:\\.\\d+)?\\s+AMA PRA Category 1",
+    "requires": "designates? (?:this|the|these) .{3,120}? for a maximum of"
+   },
+   "sourceQuote": "The complete AMA Credit Designation Statement must always be used on any document or publication that references the number of AMA PRA Category 1 Credits™ designated for the activity.",
+   "sourceSection": "“Activity announcements”, page 7",
+   "sourceEdition": "AMA PRA booklet, 2017 revision",
+   "statement": "The <<name of accredited CME provider>> designates this <<learning format>> for a maximum of <<number of credits>> AMA PRA Category 1 Credit(s)™. Physicians should claim only the credit commensurate with the extent of their participation in the activity.",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AM-05",
+   "board": "ama",
+   "area": "messaging",
+   "issue": "ama-category-2",
+   "title": "Category 2 credit advertised",
+   "severity": "medium",
+   "check": "fixed",
+   "test": "Advertises that an activity qualifies for AMA PRA Category 2 Credit™.",
+   "fix": "Remove the Category 2 claim. Physicians decide this themselves.",
+   "bad": [
+    "This talk qualifies for AMA PRA Category 2 Credit."
+   ],
+   "good": [],
+   "source": "AMA PRA booklet, Category 2",
+   "sourceUrl": "https://www.ama-assn.org/media/7831/download",
+   "signedOff": true,
+   "sourceQuote": "Organizations may not certify activities for AMA PRA Category 2 Credit™ or advertise that an activity qualifies for AMA PRA Category 2 Credit™.",
+   "sourceSection": "Category 2, page 10",
+   "sourceEdition": "AMA PRA booklet, 2017 revision",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AM-06",
+   "board": "ama",
+   "area": "offer",
+   "issue": "wrong-profession",
+   "title": "AMA credit offered to non-physicians",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage says nurses, pharmacists, PAs or other non-physicians will be awarded AMA PRA Category 1 Credit™. Only physicians (MD, DO or equivalent) can be. Saying another body accepts it is fine.",
+   "fix": "Limit AMA PRA Category 1 Credit™ to physicians.",
+   "bad": [
+    "Nurses earn 2 AMA PRA Category 1 Credits™."
+   ],
+   "good": [
+    "AANP accepts AMA PRA Category 1 Credit™ from accredited organizations."
+   ],
+   "source": "AMA PRA booklet, credit certificates",
+   "sourceUrl": "https://www.ama-assn.org/media/7831/download",
+   "signedOff": true,
+   "sourceQuote": "Non-physician health professionals and other participants may not be awarded AMA PRA Category 1 Credit™.",
+   "sourceSection": "Credit certificates, page 8",
+   "sourceEdition": "AMA PRA booklet, 2017 revision",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AM-07",
+   "board": "ama",
+   "area": "messaging",
+   "issue": "ama-format",
+   "title": "Learning format not on the AMA list",
+   "severity": "medium",
+   "check": "fixed",
+   "test": "A designation statement uses a learning format the AMA booklet does not list.",
+   "fix": "Use an approved format, such as “live activity”, “enduring material” or “Other activity (description)”.",
+   "bad": [
+    "Acme designates this webinar for a maximum of 1.0 AMA PRA Category 1 Credit™."
+   ],
+   "good": [
+    "Acme designates this live activity for a maximum of 1.0 AMA PRA Category 1 Credit™."
+   ],
+   "source": "AMA PRA booklet, learning formats",
+   "sourceUrl": "https://www.ama-assn.org/media/7831/download",
+   "signedOff": true,
+   "sourceQuote": "The learning format listed in the AMA Credit Designation Statement must be one of the following AMA approved learning formats",
+   "sourceSection": "Learning formats, page 7",
+   "sourceEdition": "AMA PRA booklet, 2017 revision",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AN-01",
+   "board": "ancc",
+   "area": "offer",
+   "issue": "provider-not-named",
+   "title": "Nursing hours without the accredited provider",
+   "severity": "high",
+   "check": "judge",
+   "test": "The passage offers nursing (ANCC, NCPD or CNE) contact hours and neither it nor the rest of the page clearly says which accredited provider awards them.",
+   "fix": "Name the accredited provider that awards the contact hours.",
+   "bad": [
+    "Nurses: 3 ANCC contact hours available!"
+   ],
+   "good": [
+    "Acme University is accredited as a provider of nursing continuing professional development by the ANCC. This activity provides 3 contact hours."
+   ],
+   "source": "ANCC NCPD provider manual, joint providers",
+   "sourceUrl": "https://email.nursingworld.org/hubfs/ANCC%20Organizational%20Credentialing/NCPD/ANCC-3375-NCPD-PROVIDER-MANUAL-2025_FNL10.pdf",
+   "signedOff": true,
+   "sourceQuote": "Materials associated with the educational activity, such as marketing materials, advertising, agendas, and certificates of completion, must clearly indicate the Accredited Provider that is awarding contact hours and is responsible for adherence to the ANCC NCPD Accreditation.",
+   "sourceSection": "Policy 25, Joint Providership, page 29",
+   "sourceEdition": "NCPD provider manual, version 1.0, July 1, 2025",
+   "statement": "[Name of Accredited Provider] is accredited as a provider of nursing continuing professional development by the American Nurses Credentialing Center’s Commission on Accreditation.",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AP-01",
+   "board": "acpe",
+   "area": "messaging",
+   "issue": "pending",
+   "title": "ACPE credit “applied for”",
+   "severity": "critical",
+   "check": "fixed",
+   "test": "Says ACPE or pharmacy credit has been applied for or is pending.",
+   "fix": "Use the permitted wording: “This activity is eligible for ACPE credit; see final CPE activity announcement for specific details.”",
+   "bad": [
+    "ACPE credit has been applied for."
+   ],
+   "good": [
+    "This activity is eligible for ACPE credit; see final CPE activity announcement for specific details."
+   ],
+   "source": "ACPE CPE policies, 4.0 notes",
+   "sourceUrl": "https://www.acpe-accredit.org/pdf/CPE_Policies_Procedures.pdf",
+   "signedOff": true,
+   "sourceQuote": "A Provider must not list any language alluding to or indicating that the Provider has applied for ACPE credit.",
+   "sourceSection": "Policy 4.0, notes, PDF page 22",
+   "sourceEdition": "CPE Policies and Procedures Manual, version 16, January 2024",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AP-02",
+   "board": "acpe",
+   "area": "offer",
+   "issue": "acpe-number",
+   "title": "Pharmacy activity number missing",
+   "severity": "medium",
+   "check": "page",
+   "test": "A page that offers an amount of ACPE credit without an ACPE Universal Activity Number.",
+   "fix": "Add the Universal Activity Number for the activity.",
+   "bad": [],
+   "good": [],
+   "source": "ACPE CPE policies, 4a",
+   "sourceUrl": "https://www.acpe-accredit.org/pdf/CPE_Policies_Procedures.pdf",
+   "signedOff": true,
+   "page": {
+    "trigger": "(?:\\bACPE\\b|pharmac(?:y|ist)\\w*)[^.]{0,60}(?:credits?|contact hours?|CEUs?)",
+    "requires": "universal activity number|\\buan\\b|ja\\d{7}-|\\b0\\d{3}-\\d{4}-\\d{2}-",
+    "needsNumber": true
+   },
+   "sourceQuote": "Materials that offer the opportunity to participate, purchase, or register for a CPE activity must include the following informational items … The ACPE Universal Activity Number assigned to the activity",
+   "sourceSection": "Procedure 4a, PDF page 21",
+   "sourceEdition": "CPE Policies and Procedures Manual, version 16, January 2024",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AD-01",
+   "board": "ada",
+   "area": "messaging",
+   "issue": "course-approval",
+   "title": "Course described as ADA-approved",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage says or implies the ADA or ADA CERP approved, accredited or endorsed an individual course or instructor. ADA CERP recognises providers only.",
+   "fix": "Use “[Provider] is an ADA CERP Recognized Provider” instead.",
+   "bad": [
+    "This course is ADA CERP approved."
+   ],
+   "good": [
+    "Acme is an ADA CERP Recognized Provider."
+   ],
+   "source": "ADA CERP Recognition Standards 2026",
+   "sourceUrl": "https://ccepr.ada.org/-/media/project/ada-organization/ada/ccepr/files/cerp_standards.pdf",
+   "signedOff": true,
+   "sourceQuote": "ADA CERP does not approve or endorse individual courses or instructors, nor does it imply acceptance of credit hours by boards of dentistry.",
+   "sourceSection": "PDF page 16",
+   "sourceEdition": "ADA CERP Standards, Policies and Procedures, June 2026",
+   "statement": "<<Name of provider>> is an ADA CERP Recognized Provider.",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AF-01",
+   "board": "aafp",
+   "area": "messaging",
+   "issue": "pending",
+   "title": "AAFP pending wording changed",
+   "severity": "high",
+   "check": "judge",
+   "test": "The passage says AAFP credit is pending, applied for or expected, in words other than the AAFP’s own statement: “Application for CME credit has been filed with the American Academy of Family Physicians. Determination of credit is pending.”",
+   "fix": "Use the AAFP’s pending statement word for word, and only after the AAFP has received the application.",
+   "bad": [
+    "AAFP Prescribed credit is pending approval."
+   ],
+   "good": [
+    "Application for CME credit has been filed with the American Academy of Family Physicians. Determination of credit is pending."
+   ],
+   "source": "AAFP credit statements and seal page, read December 2026",
+   "sourceUrl": "https://www.aafp.org/cme/credit-system/credit-statements.html",
+   "sourceQuote": "The credit statements must be published exactly as written by the AAFP.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "Credit statements",
+   "sourceEdition": "AAFP credit statements and seal page, read December 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AF-02",
+   "board": "aafp",
+   "area": "messaging",
+   "issue": "board-logo",
+   "title": "AAFP seal shown before approval",
+   "severity": "high",
+   "check": "judge",
+   "test": "The page shows the AAFP CME credit seal or logo, for example as an image description, for an activity the same page says is not yet approved or is pending.",
+   "fix": "Remove the AAFP seal until the activity is approved.",
+   "bad": [
+    "[image: AAFP CME credit seal] Our AAFP application is under review."
+   ],
+   "good": [
+    "Approved for 4 AAFP Prescribed credits."
+   ],
+   "source": "AAFP credit statements and seal page, read December 2026",
+   "sourceUrl": "https://www.aafp.org/cme/credit-system/credit-statements.html",
+   "sourceQuote": "The AAFP CME credit seal may not be used prior to approval of the activity or while the credit application is pending review.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "Credit seal",
+   "sourceEdition": "AAFP credit statements and seal page, read December 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "PA-01",
+   "board": "aapa",
+   "area": "messaging",
+   "issue": "pending",
+   "title": "AAPA approval claimed too early",
+   "severity": "high",
+   "check": "judge",
+   "test": "The passage says AAPA credit is pending, applied for or expected, or claims AAPA approval that the page shows has not been given, in words other than the AAPA pre-approval statement: “This program is not yet approved for CME credit. Conference organizers plan to apply for ____ AAPA Category 1 CME credits from the AAPA Review Panel. The total number of approved credits is yet to be determined.”",
+   "fix": "Use the AAPA pre-approval statement word for word, or remove the AAPA claim.",
+   "bad": [
+    "AAPA Category 1 CME credit: approval expected soon!"
+   ],
+   "good": [
+    "This program is not yet approved for CME credit. Conference organizers plan to apply for 6 AAPA Category 1 CME credits from the AAPA Review Panel. The total number of approved credits is yet to be determined."
+   ],
+   "source": "AAPA CME accreditation page, read December 2026",
+   "sourceUrl": "https://www.aapa.org/cme-central/aapa-cme-accreditation/",
+   "sourceQuote": "You may not use AAPA CME logos nor claim AAPA approval until you have received an approval from AAPA.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "AAPA CME accreditation",
+   "sourceEdition": "AAPA CME accreditation page, read December 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "NP-01",
+   "board": "aanp",
+   "area": "messaging",
+   "issue": "credit-term",
+   "title": "AANP credit called CME or CEU",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage calls credit approved or awarded by AANP “CME” or “CEU”. A list that names AANP contact hours separately from another body’s CME does not break this rule, and neither does saying AANP accepts another body’s credit.",
+   "fix": "Say “AANP contact hours” or “contact hours of continuing education”.",
+   "bad": [
+    "Earn 5 AANP CEUs this weekend."
+   ],
+   "good": [
+    "This activity is approved for 5 contact hours of continuing education by the American Association of Nurse Practitioners®.",
+    "AANP accepts AMA PRA Category 1 Credit™ from accredited organizations."
+   ],
+   "source": "AANP Accreditation Policy Handbook, 2027",
+   "sourceUrl": "https://storage.aanp.org/www/documents/education/accreditation/Accreditation-Policy-Handbook.pdf",
+   "sourceQuote": "The terms CEU and CME should not be used in relation to AANP-approved CE credit.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 11",
+   "sourceEdition": "AANP Accreditation Policy Handbook, 2027",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "NP-02",
+   "board": "aanp",
+   "area": "messaging",
+   "issue": "pending",
+   "title": "AANP pending wording changed",
+   "severity": "high",
+   "check": "judge",
+   "test": "The passage says AANP approval is pending, applied for or expected in words that differ from both AANP statements: “This education activity will be submitted to the American Association of Nurse Practitioners® for approval of up to XX contact hours of accredited education” and “This education activity is pending approval by the American Association of Nurse Practitioners® of up to XX contact hours of accredited education”.",
+   "fix": "Use the AANP statement that matches the stage of the application.",
+   "bad": [
+    "AANP hours applied for."
+   ],
+   "good": [
+    "This education activity is pending approval by the American Association of Nurse Practitioners® of up to 6 contact hours of accredited education."
+   ],
+   "source": "AANP Accreditation Policy Handbook, 2027",
+   "sourceUrl": "https://storage.aanp.org/www/documents/education/accreditation/Accreditation-Policy-Handbook.pdf",
+   "sourceQuote": "This education activity is pending approval by the American Association of Nurse Practitioners® of up to XX contact hours of accredited education.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 14",
+   "sourceEdition": "AANP Accreditation Policy Handbook, 2027",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "NP-03",
+   "board": "aanp",
+   "area": "offer",
+   "issue": "board-number",
+   "title": "AANP provider or activity number missing",
+   "severity": "medium",
+   "check": "page",
+   "test": "A page offers AANP-approved contact hours without an AANP provider number or activity ID.",
+   "fix": "Add the full AANP statement with the provider number or activity ID.",
+   "bad": [],
+   "good": [],
+   "source": "AANP Approved Provider Policy Handbook, 2027",
+   "sourceUrl": "https://storage.aanp.org/www/documents/education/accreditation/Approved-Provider-Policy-Handbook.pdf",
+   "sourceQuote": "The designated logo and statement must be included in all advertisements and activity documents, along with the provider’s AANP provider number.",
+   "signedOff": true,
+   "page": {
+    "trigger": "approved (?:for|by)[^.]{0,120}(?:American Association of Nurse Practitioners|\\bAANP\\b)|(?:American Association of Nurse Practitioners|\\bAANP\\b)[^.]{0,60}approved provider",
+    "requires": "activity id\\s*#?|provider (?:number|no\\.?|#)\\s*:?\\s*\\d"
+   },
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 13",
+   "sourceEdition": "AANP Approved Provider Policy Handbook, 2027",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "SW-01",
+   "board": "aswb",
+   "area": "messaging",
+   "issue": "course-approval",
+   "title": "Course described as approved by ASWB ACE",
+   "severity": "medium",
+   "check": "judge",
+   "test": "An approved ACE provider’s passage says or implies ASWB or ACE approved one of its individual courses. A course that has its own ACE course number was approved individually and does not break this rule.",
+   "fix": "Say the organization is an ACE approved provider, using the ACE approval statement.",
+   "bad": [
+    "This ethics course is approved by ASWB ACE."
+   ],
+   "good": [
+    "Acme, #1234, is approved as an ACE provider to offer social work continuing education by the Association of Social Work Boards (ASWB) Approved Continuing Education (ACE) program."
+   ],
+   "source": "ASWB ACE Handbook, December 2023",
+   "sourceUrl": "https://www.aswb.org/wp-content/uploads/2023/12/ACE-Handbook-12.2023.pdf",
+   "sourceQuote": "must not state or imply that an individual course is “approved by ASWB ACE”",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 31",
+   "sourceEdition": "ASWB ACE Handbook, December 2023",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "SW-02",
+   "board": "aswb",
+   "area": "offer",
+   "issue": "board-number",
+   "title": "ACE provider or course number missing",
+   "severity": "medium",
+   "check": "page",
+   "test": "A page claims ASWB ACE approval without an ACE provider or course number, and without the separate statement that jointly accredited providers use, which has no number.",
+   "fix": "Show the full ACE approval statement, including the provider or course number.",
+   "bad": [],
+   "good": [],
+   "source": "ASWB ACE Handbook, December 2023",
+   "sourceUrl": "https://www.aswb.org/wp-content/uploads/2023/12/ACE-Handbook-12.2023.pdf",
+   "sourceQuote": "Be displayed in its entirety on all print and online promotional material",
+   "signedOff": true,
+   "page": {
+    "trigger": "(?:\\bASWB\\b|Association of Social Work Boards)[^.]{0,120}(?:approved|\\bACE\\b)|approved[^.]{0,60}\\bASWB\\b",
+    "requires": "#\\s*\\d{3,}|(?:provider|course)(?: id)? ?(?:number|no\\.?|#)?\\s*:?\\s*\\d{3,}|as a jointly accredited organization,? .{2,160}? is approved to offer social work continuing education"
+   },
+   "signedOffAt": "2026-12-23",
+   "alsoSource": "https://jointaccreditation.org/wp-content/uploads/2023/02/Awarding-ASWB-ACE-Credit-Guidance-January-2025.pdf",
+   "sourceSection": "PDF page 32",
+   "sourceEdition": "ASWB ACE Handbook, December 2023",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "NB-01",
+   "board": "nbcc",
+   "area": "offer",
+   "issue": "board-number",
+   "title": "NBCC provider number missing",
+   "severity": "medium",
+   "check": "page",
+   "test": "A page claims NBCC approval or credit without an NBCC ACEP number.",
+   "fix": "Show the full NBCC approval statement with the ACEP number.",
+   "bad": [],
+   "good": [],
+   "source": "NBCC Continuing Education Provider Policy",
+   "sourceUrl": "https://www.nbcc.org/assets/ceprovider/nbcc_continuing_education_provider_policy.pdf",
+   "sourceQuote": "the ACEP must prominently display the following NBCC Approval Statement on all related materials",
+   "signedOff": true,
+   "page": {
+    "trigger": "\\bNBCC\\b[^.]{0,80}(?:approved|credit|hours?)|approved[^.]{0,60}\\bNBCC\\b",
+    "requires": "ACEP (?:No\\.?|number|#)\\s*:?\\s*\\d|\\bNBCC\\b[^.]{0,40}#\\s*\\d"
+   },
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 16",
+   "sourceEdition": "NBCC Continuing Education Provider Policy",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "NB-02",
+   "board": "nbcc",
+   "area": "messaging",
+   "issue": "pending",
+   "title": "NBCC approval described as pending",
+   "severity": "critical",
+   "check": "fixed",
+   "test": "Says NBCC approval or credit is pending or applied for.",
+   "fix": "Remove all mention of NBCC until written approval arrives.",
+   "bad": [
+    "NBCC approval pending."
+   ],
+   "good": [
+    "Acme has been approved by NBCC as an Approved Continuing Education Provider, ACEP No. 1234."
+   ],
+   "source": "NBCC Continuing Education Provider Policy",
+   "sourceUrl": "https://www.nbcc.org/assets/ceprovider/nbcc_continuing_education_provider_policy.pdf",
+   "sourceQuote": "The applicant must not display any statement, or make any representation, concerning … pending NBCC approval",
+   "signedOff": true,
+   "fixed": {
+    "near": "\\bNBCC\\b"
+   },
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 16",
+   "sourceEdition": "NBCC Continuing Education Provider Policy",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "NB-03",
+   "board": "nbcc",
+   "area": "messaging",
+   "issue": "credit-term",
+   "title": "NBCC credit called CEUs",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage calls NBCC credit “CEU” or “CEUs”. Allowed terms are NBCC hours, clock hours, credit hours, CE hours and contact hours. A list naming another body’s CEUs separately does not break this rule.",
+   "fix": "Use “NBCC hours” or “contact hours”.",
+   "bad": [
+    "Receive 3 NBCC CEUs."
+   ],
+   "good": [
+    "Receive 3 NBCC hours."
+   ],
+   "source": "NBCC Continuing Education Provider Policy",
+   "sourceUrl": "https://www.nbcc.org/assets/ceprovider/nbcc_continuing_education_provider_policy.pdf",
+   "sourceQuote": "The descriptive term CEU cannot be used.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 13",
+   "sourceEdition": "NBCC Continuing Education Provider Policy",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "CO-01",
+   "board": "cope",
+   "area": "offer",
+   "issue": "board-statement",
+   "title": "COPE accreditation statement missing",
+   "severity": "medium",
+   "check": "page",
+   "test": "A page offers COPE credit without the COPE accreditation statement, or the COPE designation statement that jointly accredited providers use.",
+   "fix": "Add the COPE statement for the activity or for the accredited provider.",
+   "bad": [],
+   "good": [],
+   "source": "COPE Course Qualification Manual, January 2026",
+   "sourceUrl": "https://s3.us-east-1.amazonaws.com/arbo.org/public/COPE+Course+Qualification+Manual+1.2026+FINAL.pdf",
+   "sourceQuote": "The accreditation statement must appear on all activity materials and brochures referencing COPE accredited CE.",
+   "signedOff": true,
+   "page": {
+    "trigger": "\\bCOPE\\b(?=[^.]{0,50}(?:credits?|hours?|accredited|approved|CE\\b))",
+    "caseSensitive": true,
+    "requires": "is accredited by cope (?:for|to provide) continuing education (?:for|to) optometrists|designates? this .{3,60}? for a maximum of .{1,12}? cope credit hours?"
+   },
+   "signedOffAt": "2026-12-23",
+   "alsoSource": "https://jointaccreditation.org/wp-content/uploads/2023/02/AwardingCOPECredit5_23.pdf",
+   "sourceSection": "PDF page 22",
+   "sourceEdition": "COPE Course Qualification Manual, January 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "DR-01",
+   "board": "cdr",
+   "area": "messaging",
+   "issue": "board-statement",
+   "title": "CDR prior approval wording changed",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage says a dietetics activity was prior approved by CDR, or is pending CDR approval, in words that differ from CDR’s: “[Title] awards [number] CPEUs in accordance with the Commission on Dietetic Registration’s CPEU Prior Approval Program” or “The CPE activity application for [title] is pending CDR review and approval for [number] CPEUs”. Applies only to activities described as prior approved; statements by CDR accredited providers do not break this rule.",
+   "fix": "Use the CDR wording for the current stage.",
+   "bad": [
+    "Prior approved by CDR! 2 CPEUs."
+   ],
+   "good": [
+    "Nutrition Basics awards 2 CPEUs in accordance with the Commission on Dietetic Registration’s CPEU Prior Approval Program."
+   ],
+   "source": "CDR Prior Approval Program Provider Policy Manual, May 2025",
+   "sourceUrl": "https://www.cdrnet.org/CDRCPEUPriorApprovalProgramProviderPolicyManual",
+   "sourceQuote": "Providers shall use the following language",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 29",
+   "sourceEdition": "CDR Prior Approval Program Provider Policy Manual, May 2025",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "GD-01",
+   "board": "agd",
+   "area": "messaging",
+   "issue": "accredited-term",
+   "title": "PACE approval called accreditation",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage uses “accredited”, “accreditation”, “certification” or “endorsement” to describe AGD PACE approval.",
+   "fix": "Say “Approved PACE Program Provider”.",
+   "bad": [
+    "We are an AGD PACE accredited provider."
+   ],
+   "good": [
+    "Acme is a Nationally Approved PACE Program Provider for FAGD/MAGD credit."
+   ],
+   "source": "AGD PACE Program Guidelines, September 2026",
+   "sourceUrl": "https://www.agd.org/docs/default-source/pace/pace-guidelines-sept-2026.pdf?sfvrsn=44cdbafc_15",
+   "sourceQuote": "The terms “accredited,” “accreditation,” “certification” or “endorsement of” must not be used in conjunction with PACE approval.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 13",
+   "sourceEdition": "AGD PACE Program Guidelines, September 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "GD-02",
+   "board": "agd",
+   "area": "messaging",
+   "issue": "course-approval",
+   "title": "Course described as approved by AGD PACE",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage says or implies AGD or PACE approved or endorsed an individual course.",
+   "fix": "Describe the provider as approved, not the course.",
+   "bad": [
+    "This implant course is AGD PACE approved."
+   ],
+   "good": [
+    "Acme is an approved PACE program provider."
+   ],
+   "source": "AGD PACE Program Guidelines, September 2026",
+   "sourceUrl": "https://www.agd.org/docs/default-source/pace/pace-guidelines-sept-2026.pdf?sfvrsn=44cdbafc_15",
+   "sourceQuote": "Providers must not make statements implying AGD PACE Approval or endorsement of individual courses.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 13",
+   "sourceEdition": "AGD PACE Program Guidelines, September 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "SH-01",
+   "board": "asha",
+   "area": "messaging",
+   "issue": "pending",
+   "title": "ASHA CEUs described as pending",
+   "severity": "critical",
+   "check": "fixed",
+   "test": "Says ASHA CEUs are pending or waiting on approval.",
+   "fix": "Remove the mention of ASHA CEUs until the course is registered.",
+   "bad": [
+    "ASHA CEUs pending approval."
+   ],
+   "good": [
+    "Offered for 0.2 ASHA CEUs."
+   ],
+   "source": "ASHA promotional materials guidance, read December 2026",
+   "sourceUrl": "https://www.asha.org/ce/for-providers/admin/creating-compliant-promotional-materials/",
+   "sourceQuote": "Promotional materials CANNOT include … A statement indicating that ASHA CEUs are pending or waiting on approval",
+   "signedOff": true,
+   "fixed": {
+    "near": "\\bASHA\\b"
+   },
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "Promotional materials",
+   "sourceEdition": "ASHA promotional materials guidance, read December 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "SH-02",
+   "board": "asha",
+   "area": "messaging",
+   "issue": "credit-term",
+   "title": "“Free ASHA CEUs”",
+   "severity": "medium",
+   "check": "fixed",
+   "test": "Advertises “free ASHA CEUs”.",
+   "fix": "Say “free course” instead.",
+   "bad": [
+    "Get free ASHA CEUs all month."
+   ],
+   "good": [
+    "Free course, offered for 0.1 ASHA CEUs."
+   ],
+   "source": "ASHA promotional materials guidance, read December 2026",
+   "sourceUrl": "https://www.asha.org/ce/for-providers/admin/creating-compliant-promotional-materials/",
+   "sourceQuote": "Language that advertises “free ASHA CEUs.”",
+   "signedOff": true,
+   "fixed": {
+    "phrase": "\\bfree ASHA CEUs?\\b"
+   },
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "Promotional materials",
+   "sourceEdition": "ASHA promotional materials guidance, read December 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "SH-03",
+   "board": "asha",
+   "area": "messaging",
+   "issue": "course-approval",
+   "title": "ASHA shown as endorsing a course",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage says or implies ASHA endorses or approved the course or its content. Saying the organization is an ASHA Approved CE Provider is fine.",
+   "fix": "Say the organization is an ASHA Approved CE Provider.",
+   "bad": [
+    "An ASHA-endorsed dysphagia course."
+   ],
+   "good": [
+    "Acme is an ASHA Approved CE Provider."
+   ],
+   "source": "ASHA promotional materials guidance, read December 2026",
+   "sourceUrl": "https://www.asha.org/ce/for-providers/admin/creating-compliant-promotional-materials/",
+   "sourceQuote": "A statement indicating that ASHA endorses the course or content",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "Promotional materials",
+   "sourceEdition": "ASHA promotional materials guidance, read December 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "AT-01",
+   "board": "boc",
+   "area": "offer",
+   "issue": "registration-details",
+   "title": "BOC course details missing",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The page promotes and takes registration for a specific BOC-approved activity for athletic trainers, gives its details, and nowhere states the number of contact hours or CEUs, or points to where they are given. Do not flag a missing BOC statement: it is required only on certificates.",
+   "fix": "Add the number of contact hours or CEUs before registration.",
+   "bad": [
+    "Register now for our BOC-approved taping lab for athletic trainers, May 4, $200. Faculty: J. Doe."
+   ],
+   "good": [
+    "BOC-approved taping lab, May 4, $200, 3 contact hours."
+   ],
+   "source": "Standards for BOC Approved Providers, January 2026",
+   "sourceUrl": "https://bocatc.org/standards-for-boc-approved-providers/",
+   "sourceQuote": "Provide information prior to registration to allow prospective learners to judge the value and appropriateness of the activity.",
+   "signedOff": true,
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "Standards",
+   "sourceEdition": "Standards for BOC Approved Providers, January 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "MC-01",
+   "board": "moc",
+   "area": "offer",
+   "issue": "moc-statement",
+   "title": "MOC recognition statement missing",
+   "severity": "medium",
+   "check": "page",
+   "test": "A page offers a number of MOC points without the board’s MOC recognition statement.",
+   "fix": "Add the recognition statement required by the certifying board.",
+   "bad": [],
+   "good": [],
+   "source": "CME for MOC Program Guide, May 18, 2026",
+   "sourceUrl": "https://accme.org/wp-content/uploads/2026/03/840_20260518_cme_for_moc_program_guide.pdf",
+   "sourceQuote": "The MOC statement must appear on all MOC activity materials and brochures",
+   "signedOff": true,
+   "page": {
+    "trigger": "\\d+(?:\\.\\d+)?\\s+(?:ABIM |ABP |ABA |ABS )?(?:MOC|Maintenance of Certification)[^.]{0,30}points?",
+    "requires": "successful completion of this|enables the (?:participant|learner) to earn"
+   },
+   "signedOffAt": "2026-12-23",
+   "sourceSection": "PDF page 15",
+   "sourceEdition": "CME for MOC Program Guide, May 18, 2026",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "OA-01",
+   "board": "aoa",
+   "area": "offer",
+   "issue": "board-statement",
+   "title": "AOA accreditation statement missing",
+   "severity": "medium",
+   "check": "page",
+   "test": "A page offers a number of AOA Category 1-A credits without the AOA accreditation statement.",
+   "fix": "Add the AOA accreditation and designation statements.",
+   "bad": [],
+   "good": [],
+   "source": "AOA Accreditation Requirements, 2023",
+   "sourceUrl": "https://osteopathic.org/wp-content/uploads/Accreditation-Requirements-2023.pdf",
+   "sourceQuote": "The [name of CME Sponsor] is accredited by the American Osteopathic Association to provide osteopathic continuing medical education for physicians",
+   "signedOff": false,
+   "enabled": false,
+   "note": "Off by decision of SCAD Group Inc., December 23, 2026.",
+   "page": {
+    "trigger": "\\d+(?:\\.\\d+)?\\s+(?:hours? of )?AOA Category 1-?A",
+    "requires": "accredited by the american osteopathic association"
+   },
+   "sourceSection": "PDF page 11",
+   "sourceEdition": "AOA Accreditation Requirements, 2023",
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "ND-01",
+   "board": "naadac",
+   "area": "messaging",
+   "issue": "accredited-term",
+   "title": "NAADAC approval called accreditation",
+   "severity": "medium",
+   "check": "judge",
+   "test": "The passage says NAADAC accredits, certifies or credentials the provider or course, rather than approving the education provider.",
+   "fix": "Say “NAADAC Approved Education Provider”.",
+   "bad": [
+    "Our program is accredited by NAADAC."
+   ],
+   "good": [
+    "Acme is a NAADAC Approved Education Provider, #1234."
+   ],
+   "source": "NAADAC Provider Guidelines, February 2023",
+   "sourceUrl": "https://www.naadac.org/assets/2416/provider_guidelines_2172023.pdf",
+   "sourceQuote": "misleading",
+   "signedOff": false,
+   "enabled": false,
+   "note": "Off by decision of SCAD Group Inc., December 23, 2026.",
+   "sourceSection": "PDF page 11",
+   "sourceEdition": "NAADAC Provider Guidelines, February 2023",
+   "checked": "2026-12-24"
+  }
+ ]
+}
