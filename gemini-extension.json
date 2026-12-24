@@ -1,0 +1,10 @@
+{
+  "name": "cme-partner-check",
+  "version": "1.1.1",
+  "description": "Checks how partner organizations describe and offer CME/CE credit on their websites, against published accreditor rules, and returns evidence for each finding and a visual scorecard.",
+  "mcpServers": {
+    "cme-partner-check": {
+      "httpUrl": "https://cmepartnercheck.com/mcp"
+    }
+  }
+}

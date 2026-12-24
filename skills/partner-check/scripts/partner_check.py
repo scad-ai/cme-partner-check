@@ -36,7 +36,7 @@ AREAS = {"eligibility": "Eligibility", "messaging": "Messaging", "offer": "How C
 CREDIT_LINE = "Assessment tools by SCAD Group Inc."
 SERVICE = "https://cmepartnercheck.com"  # Gives everyone the latest published rules. No sign-in.
 SCORE_NOTE = "Severity and points are set by SCAD Group Inc., not by the accreditor. Only confirmed findings lower a score."
-STATE_NOTE = "“Confirmed” means an exact text check found it, or a named person agreed. “Needs review” means Claude judged it and a person hasn’t decided yet. Neither is a ruling, and no accreditor has reviewed or endorsed these checks."
+STATE_NOTE = "“Confirmed” means an exact text check found it, or a named person agreed. “Needs review” means the AI judged it and a person hasn’t decided yet. Neither is a ruling, and no accreditor has reviewed or endorsed these checks."
 
 
 def die(message):

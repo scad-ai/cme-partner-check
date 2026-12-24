@@ -1,11 +1,15 @@
 {
   "name": "scad-group",
-  "owner": { "name": "SCAD Group Inc." },
-  "metadata": { "description": "Plugins from SCAD Group Inc." },
+  "owner": {
+    "name": "SCAD Group Inc."
+  },
+  "metadata": {
+    "description": "Plugins from SCAD Group Inc."
+  },
   "plugins": [
     {
       "name": "cme-partner-check",
-      "source": "./plugins/cme-partner-check",
+      "source": "./",
       "description": "Checks how partner organizations describe and offer CME/CE credit on their websites, against published accreditor rules, and returns evidence for each finding and a visual scorecard."
     }
   ]
