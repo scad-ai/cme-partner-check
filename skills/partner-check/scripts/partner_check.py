@@ -13,9 +13,8 @@ import ipaddress
 import json
 import os
 import re
-import shutil
 import socket
-import subprocess
+import ssl
 import sys
 import urllib.error
 import urllib.parse
@@ -27,6 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RULEBOOK = HERE.parent / "references" / "rulebook.json"
 AGENT = "SCADPartnerCheck"
+SYSTEM_CERTS = ["/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt"]  # macOS, then Linux
 MAX_PAGES = 25
 MAX_PARTNERS = 10
 MIN_WORDS = 60
@@ -451,33 +451,19 @@ def fetch_once(url):
     """Returns (status, headers, body). Never follows a redirect by itself."""
     url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
     req = urllib.request.Request(url, headers={"User-Agent": f"Mozilla/5.0 (compatible; {AGENT}/1.0)", "Accept": "text/html,application/xhtml+xml,text/plain;q=0.8"})
-    try:
-        with urllib.request.build_opener(NoRedirect).open(req, timeout=25) as r:
-            return r.status, dict((k.lower(), v) for k, v in r.headers.items()), r.read(6_000_000)
-    except urllib.error.HTTPError as e:
-        return e.code, dict((k.lower(), v) for k, v in e.headers.items()), b""
-    except urllib.error.URLError as e:
-        curl = shutil.which("curl")
-        if "CERTIFICATE_VERIFY_FAILED" not in str(e.reason) or not curl:
-            raise OSError(str(e.reason))
-    # Some Python installs ship without certificates. curl checks them against the system's own.
-    r = subprocess.run([curl, "-sS", "-i", "--http1.1", "--max-time", "25", "--proto", "=http,https", "-A", f"Mozilla/5.0 (compatible; {AGENT}/1.0)", "--", url], capture_output=True)
-    if r.returncode:
-        raise OSError(r.stderr.decode("utf-8", "replace").strip() or "no response")
-    head, _, body = r.stdout.partition(b"\r\n\r\n")
-    while head.startswith((b"HTTP/1.1 1", b"HTTP/1.1 200 Connection")) and body.startswith(b"HTTP/"):
-        head, _, body = body.partition(b"\r\n\r\n")
-    lines = head.decode("latin-1").split("\r\n")
-    if "chunked" in head.decode("latin-1").lower() and re.match(rb"[0-9a-fA-F]+\r\n", body[:12]):
-        out = b""
-        while body:
-            size, _, body = body.partition(b"\r\n")
-            n = int(size.split(b";")[0] or b"0", 16)
-            if not n:
+    # Some Python installs ship without certificates. Then use the system's own list. The site is always checked against one.
+    for certs in [None] + [c for c in SYSTEM_CERTS if os.path.isfile(c)]:
+        try:
+            opener = urllib.request.build_opener(NoRedirect, urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=certs)))
+            with opener.open(req, timeout=25) as r:
+                return r.status, dict((k.lower(), v) for k, v in r.headers.items()), r.read(6_000_000)
+        except urllib.error.HTTPError as e:
+            return e.code, dict((k.lower(), v) for k, v in e.headers.items()), b""
+        except urllib.error.URLError as e:
+            why = e.reason
+            if not isinstance(why, ssl.SSLCertVerificationError):
                 break
-            out, body = out + body[:n], body[n + 2:]
-        body = out
-    return int(lines[0].split()[1]), {k.strip().lower(): v.strip() for k, _, v in (x.partition(":") for x in lines[1:])}, body[:6_000_000]
+    raise OSError(str(why))
 
 
 # ── Names in the statement ──────────────────────────────────────────────────
