@@ -1530,7 +1530,7 @@ def cmd_test_rule(a):
         for text in rule[kind]:
             hit = bool(check_passage(text, {rule["id"]: rule}, []))
             ok &= hit == want
-            print(f"{'pass' if hit == want else 'FAIL'}: {'flagged' if hit else 'not flagged'}: {text}")
+            print(f"{'OK' if hit == want else 'FAIL'}: {'flagged' if hit else 'not flagged'}: {text}")
     if not ok:
         sys.exit(1)
 
