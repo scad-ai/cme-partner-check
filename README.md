@@ -16,10 +16,13 @@ On a Team or Enterprise plan, an owner may have to allow this first.
 
 **Claude Code**
 
+One line in your terminal:
+
 ```
-claude plugin marketplace add scad-ai/cme-partner-check
-claude plugin install cme-partner-check@scad-group
+claude plugin install cme-partner-check --marketplace scad-ai/cme-partner-check
 ```
+
+Or in an open session: `/plugin install cme-partner-check --marketplace scad-ai/cme-partner-check`. If the command isn't recognized, run `claude update` first.
 
 Then say "Get started with CME Partner Check", or "Check Acme Health, acme.example" with a real name and website.
 
